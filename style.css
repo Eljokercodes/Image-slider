@@ -1,0 +1,103 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    font-family: tahoma, arial;
+}
+
+.container{
+    width: 600px;
+    margin: 40px auto;
+    position: relative;
+    height: 500px;
+}
+
+.container .slider-info .slider-num{
+    z-index: 2;
+    position: absolute;
+    border: 2px solid white;
+    padding: 10px;
+    color: white;
+    margin: 30px;
+    font-weight: bold;
+    font-size: 18px;
+
+}
+.container .slider-info img{
+    width: 100%;
+    position: absolute;
+    z-index: 1;
+    height: 100%;
+    opacity: 0;
+    transition: 1s;
+    transform: opacity ;
+}
+
+.container .slider-info img.active{
+    opacity: 1;
+}
+
+.controls{
+    position: absolute;
+    bottom: -80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 30px;
+    margin: 20px auto;
+    z-index: 1000;
+}
+
+
+.controls .prev ,
+.controls .next{
+    font-weight: bold;
+    font-size: 24px;
+    background-color: #009567;
+    color: white;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 6px;
+}
+
+.controls .next.finished{
+    pointer-events: none;
+    cursor:no-drop;
+    opacity: 0.4;
+}
+.controls .prev.finished{
+    pointer-events: none;
+    cursor:no-drop;
+    opacity: 0.4;
+}
+
+.controls .indicators{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.controls .indicators .the-span{
+    cursor: pointer;
+    background-color: #009567;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 5px;
+    border-radius: 6px;
+    
+
+}
+
+.controls .indicators .the-span:not(:first-child){
+    margin-left: 10px;
+}
+
+.controls .indicators .the-span.active{
+    background-color: black;
+    color: white;
+    transform: scale(1.1);
+}
